@@ -1,0 +1,160 @@
+import { useEffect } from "react";
+
+// Screenshot-accurate Commerce Hub login screen
+// TailwindCSS assumed. Uses emoji/placeholder art blocks to mimic the illustrations.
+
+export default function CommerceHubLogin() {
+  const handleCreateOrder = () => {
+    // Begin flow
+    console.log("Create Order CTA clicked");
+  };
+
+  // Pressing Enter triggers Create Order
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Enter") handleCreateOrder();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      {/* Top Nav */}
+      <header className="w-full border-b border-gray-200">
+        <div className="mx-auto max-w-6xl px-4 h-14 flex items-center justify-between">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <img src="/cimpress-logo.svg" alt="cimpress" className="h-5" />
+              <span className="text-sm font-medium text-gray-700">Commerce Hub</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            {/* Merchant switcher */}
+            <div className="flex items-center gap-1 text-sm border rounded-md px-2 py-1">
+              <span>Vista</span>
+              <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"/></svg>
+            </div>
+            {/* User chip */}
+            <div className="flex items-center gap-2 text-sm">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 font-semibold">SP</span>
+              <span className="hidden sm:block">Shardul Pendharkar</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Page Intro */}
+      <section className="mx-auto max-w-3xl px-4 text-center mt-8">
+        <p className="text-[15px] leading-6 text-gray-700">
+          A platform designed to streamline and enhance critical business operations. Our mission is to provide
+          specialised, user-centric solutions that empower teams to work more efficiently and deliver exceptional
+          customer experiences.
+        </p>
+      </section>
+
+      {/* Cards Grid */}
+      <main className="mx-auto max-w-6xl px-4 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Care Hub */}
+          <HubCard
+            illustration={
+              <div className="h-40 w-full flex items-center justify-center">
+                <div className="h-32 w-40 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-5xl">🎧</div>
+              </div>
+            }
+            title="Care Hub"
+            subtitle="Coming in FY26"
+            description="CareHub provides agents with a single, unified interface that consolidates all relevant information into one accessible view. By linking the merchant's order directly to the linked fulfiller order details, agents get a 360-degree view, enabling them to understand and resolve customer inquiries with unprecedented speed and confidence."
+            primary={{ label: "Manage Customer", onClick: undefined, disabled: true }}
+            secondary={{ label: "Manage Orders", onClick: undefined, disabled: true }}
+          />
+
+          {/* Sales Hub */}
+          <HubCard
+            illustration={
+              <div className="h-40 w-full flex items-center justify-center">
+                <div className="h-32 w-40 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center text-5xl">📈</div>
+              </div>
+            }
+            title="Sales Hub"
+            subtitle="Order placement available in FY26"
+            description="SalesHub provides a streamlined, end-to-end workflow for quote and order management. It empowers sales representatives to create, manage, and convert quotes into orders with ease, including the ability to place orders directly on behalf of their customers."
+            primary={{ label: "Manage Quotes", onClick: undefined, disabled: true }}
+            secondary={{ label: "Create Order", onClick: handleCreateOrder, disabled: false }}
+          />
+
+          {/* Marketing Hub */}
+          <HubCard
+            illustration={
+              <div className="h-40 w-full flex items-center justify-center">
+                <div className="h-32 w-40 rounded-lg bg-green-50 border border-green-100 flex items-center justify-center text-5xl">📣</div>
+              </div>
+            }
+            title="Marketing Hub"
+            subtitle="Future roadmap item"
+            description="MarketingHub offers a comprehensive campaign management workflow that simplifies every stage of the marketing process. From planning and execution to analytics and optimization, streamline your marketing operations."
+            primary={{ label: "Manage Campaigns", onClick: undefined, disabled: true }}
+          />
+        </div>
+      </main>
+
+      {/* Bottom spacing */}
+      <div className="h-10" />
+    </div>
+  );
+}
+
+function HubCard({ illustration, title, subtitle, description, primary, secondary }) {
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+      {/* Illustration */}
+      <div className="px-6 pt-6">{illustration}</div>
+
+      {/* Title row */}
+      <div className="px-6 mt-2 flex items-start gap-2">
+        {/* small blocked icon to mimic screenshot */}
+        <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full border text-gray-400">
+          <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 100 12A6 6 0 0010 2zM3.5 10a6.5 6.5 0 1113 0 6.5 6.5 0 01-13 0z"/></svg>
+        </span>
+        <div>
+          <div className="font-semibold">{title}</div>
+          <div className="text-xs text-gray-500">{subtitle}</div>
+        </div>
+      </div>
+
+      {/* Description */}
+      <p className="px-6 mt-4 text-sm leading-6 text-gray-700">
+        {description}
+      </p>
+
+      {/* Actions */}
+      <div className="px-6 py-5 flex flex-wrap gap-3">
+        {primary && (
+          <ActionButton label={primary.label} onClick={primary.onClick} disabled={primary.disabled} />
+        )}
+        {secondary && (
+          <ActionButton label={secondary.label} onClick={secondary.onClick} disabled={secondary.disabled} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ActionButton({ label, onClick, disabled }) {
+  const base = "inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition";
+  if (disabled) {
+    return (
+      <button disabled className={`${base} border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed`}> 
+        {label}
+        <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm-3 8a3 3 0 116 0 3 3 0 01-6 0z"/></svg>
+      </button>
+    );
+  }
+  return (
+    <button onClick={onClick} className={`${base} border-blue-600 bg-blue-600 text-white hover:bg-blue-700`}> 
+      {label}
+      <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10.75 4.75a.75.75 0 00-1.5 0v6.69L6.53 8.72a.75.75 0 10-1.06 1.06l4 4a.75.75 0 001.06 0l4-4a.75.75 0 10-1.06-1.06l-2.72 2.72V4.75z"/></svg>
+    </button>
+  );
+}
